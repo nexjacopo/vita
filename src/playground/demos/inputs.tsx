@@ -19,6 +19,7 @@ import { DatePicker, DateRangePicker, Calendar, CalendarDay, datePresets, rangeP
 import { Tile } from "@/registry/ui/tile"
 import type { DateRange } from "react-day-picker"
 import { Slider, StepSlider } from "@/registry/ui/slider"
+import { LevelSlider } from "@/registry/ui/level-slider"
 import { Toggle } from "@/registry/ui/toggle"
 import { FileUploader, type UploadFile } from "@/registry/ui/file-uploader"
 import { Form, FormGroup, FormRow, FormActions, FluidForm } from "@/registry/ui/form"
@@ -27,6 +28,27 @@ import { Link } from "@/registry/ui/link"
 import { gotcha } from "@/registry/ui/gotcha"
 
 const countries = ["Austria", "Belgium", "Denmark", "France", "Germany", "Ireland", "Italy", "Netherlands", "Norway", "Poland", "Portugal", "Spain", "Sweden", "Switzerland", "United Kingdom"].map((c) => ({ value: c.toLowerCase(), label: c }))
+
+const LEVELS = [
+  { value: "off", label: "Off" },
+  { value: "urgent", label: "Only urgent" },
+  { value: "all", label: "All" },
+] as const
+type Level = (typeof LEVELS)[number]["value"]
+
+function LevelDemo() {
+  const [levels, setLevels] = React.useState<Record<string, Level>>({ "Support triage": "all", "Invoice agent": "urgent", "Release notes": "off" })
+  return (
+    <Stack gap="md" className="max-w-md">
+      {Object.entries(levels).map(([agent, level]) => (
+        <Inline key={agent} justify="between">
+          <Text weight="medium">{agent}</Text>
+          <LevelSlider aria-label={`Notifications from ${agent}`} steps={LEVELS} value={level} onValueChange={(next) => setLevels((l) => ({ ...l, [agent]: next }))} className="w-56" />
+        </Inline>
+      ))}
+    </Stack>
+  )
+}
 
 function InlineCalendars() {
   const [day, setDay] = React.useState<Date | undefined>(() => new Date())
@@ -429,6 +451,24 @@ export const inputDemos: DemoMap = {
           <StepSlider label="Density" defaultValue="default" steps={[{ value: "compact", label: "Compact" }, { value: "default", label: "Default" }, { value: "roomy", label: "Roomy" }]} />
         </Stack>
       ),
+    },
+  ],
+  "components/level-slider": [
+    { title: "Notification levels", description: "Off, Only urgent, All: the bar fills as more gets through. Drag the handle, click the track, or use the arrow keys.", render: () => <LevelDemo /> },
+    {
+      title: "Sizes",
+      description: "Matching the controls beside it. The label rides inside the bar when it fits, beside it when it doesn't.",
+      render: () => (
+        <Stack gap="md" className="max-w-xs">
+          <LevelSlider aria-label="Sharing, small" size="sm" defaultValue="team" steps={[{ value: "none", label: "Only me" }, { value: "team", label: "Team" }, { value: "all", label: "Everyone" }]} />
+          <LevelSlider aria-label="Sharing, medium" defaultValue="team" steps={[{ value: "none", label: "Only me" }, { value: "team", label: "Team" }, { value: "all", label: "Everyone" }]} />
+          <LevelSlider aria-label="Sharing, large" size="lg" defaultValue="team" steps={[{ value: "none", label: "Only me" }, { value: "team", label: "Team" }, { value: "all", label: "Everyone" }]} />
+        </Stack>
+      ),
+    },
+    {
+      title: "Disabled",
+      render: () => <LevelSlider aria-label="Notifications from Billing" disabled defaultValue="urgent" steps={LEVELS} className="max-w-56" />,
     },
   ],
   "components/file-uploader": [

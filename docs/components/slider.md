@@ -9,6 +9,7 @@ use_when:
 avoid_when:
   - Exact values matter → NumberInput
   - A few ordered steps of one property (a size, a density) → StepSlider (below)
+  - A level of how much gets through, from none to all (Off · Only urgent · All) → LevelSlider
   - A few unordered options → RadioGroup / ContentSwitcher
   - The range is huge (0–1,000,000) → NumberInput(s)
 related: [number-input, filtering]
@@ -24,7 +25,7 @@ related: [number-input, filtering]
 
 ## Stepped: StepSlider
 
-- **For ordered steps of one thing.** A size (48 · 64 · 80), a density, a level: the content stays the same, only its scale moves. Tabs and content switchers mean different content in each option, so they're wrong here.
+- **For ordered steps of one thing.** A size (48 · 64 · 80), a density, a zoom: the content stays the same, only its scale moves. Tabs and content switchers mean different content in each option, so they're wrong here.
 - **Never free-form.** The knob only lands on the steps, and the current step rides in the knob; nothing else repeats it.
 - **One segment per step.** The track is cut into a segment for each option, 8px apart, and the knob lands in the middle of each; the segments up to it fill.
 - **Name the intent, not the number.** People choose "Small" or "Large", not 48 or 64: label steps by what they mean.

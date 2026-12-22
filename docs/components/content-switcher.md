@@ -10,6 +10,7 @@ use_when:
 avoid_when:
   - The panels contain different content → Tabs
   - Picking a size or scale of the same content (48 · 64 · 80) → StepSlider
+  - A level of how much gets through (Off · Only urgent · All) → LevelSlider
   - It's a form value submitted later → RadioGroup
   - More than 5 options → Dropdown
   - Binary on/off → Toggle

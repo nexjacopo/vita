@@ -27,6 +27,7 @@ How many options?
 ├─ 2, and it's on/off
 │   ├─ takes effect immediately ............ Toggle
 │   └─ applies on submit ................... Checkbox
+├─ 3–5 LEVELS of how much gets through, none → all . LevelSlider (Off · Only urgent · All)
 ├─ 2–6, pick ONE ......................... RadioGroup (all visible = faster)
 │   └─ options are rich (plans, templates) .. SelectableTile (single)
 ├─ 2–5, switching the VIEW of the same data .. ContentSwitcher
@@ -43,6 +44,8 @@ How many options?
 ├─ a date ................................ DatePicker (simple if far away, single if near, range for periods)
 └─ a file ................................ FileUploader
 ```
+
+Levels come before the option count: when the options run from none to all and each lets more through than the one before (notifications Off · Only urgent · All, sharing Only me · Team · Everyone), they're one dial, so a `LevelSlider`, even at three. Options that don't start from none (Short · Balanced · Detailed) or have no order stay a `RadioGroup`, and a size of the same content stays a `StepSlider`.
 
 ## 2b. The user wants to choose a COLOUR
 

@@ -1,6 +1,6 @@
 {
   "name": "Vita",
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "entries": [
     {
       "section": "getting-started",
@@ -606,6 +606,7 @@
       "avoid_when": [
         "The panels contain different content → Tabs",
         "Picking a size or scale of the same content (48 · 64 · 80) → StepSlider",
+        "A level of how much gets through (Off · Only urgent · All) → LevelSlider",
         "It's a form value submitted later → RadioGroup",
         "More than 5 options → Dropdown",
         "Binary on/off → Toggle"
@@ -876,6 +877,34 @@
         "data-table",
         "status-indicator",
         "common-actions"
+      ]
+    },
+    {
+      "section": "components",
+      "slug": "level-slider",
+      "path": "docs/components/level-slider.md",
+      "title": "Level slider",
+      "summary": "Choose how much of something gets through, on a few ordered levels from the least to the most. The bar fills to the level, and its name rides inside the bar or beside it.",
+      "status": "experimental",
+      "import": "import { LevelSlider } from \"@/components/vita/level-slider\"",
+      "use_when": [
+        "A level of how much reaches people, ordered from none to all (notifications Off · Only urgent · All)",
+        "An amount that grows step by step from none (sharing Only me · Team · Everyone)",
+        "A setting that takes effect at once, in a settings row or a panel"
+      ],
+      "avoid_when": [
+        "The same content at another scale (Small · Medium · Large, a density) → StepSlider",
+        "The options don't start from none, or have no order (reply length Short · Balanced · Detailed, a region) → RadioGroup",
+        "Another view of the same content (List · Grid) → ContentSwitcher",
+        "A continuous number (volume, a threshold) → Slider",
+        "Two levels, on or off → Toggle",
+        "More than 5 levels → Slider with named marks, or a Dropdown"
+      ],
+      "related": [
+        "slider",
+        "radio-button",
+        "content-switcher",
+        "toggle"
       ]
     },
     {
@@ -1251,6 +1280,7 @@
         "More than 6 options → Dropdown / Select",
         "Rich visual options → SelectableTile (single)",
         "Switching a view instantly → ContentSwitcher",
+        "Levels from none to all (Off · Only urgent · All) → LevelSlider",
         "On/off → Toggle / Checkbox"
       ],
       "related": [
@@ -1365,6 +1395,7 @@
       "avoid_when": [
         "Exact values matter → NumberInput",
         "A few ordered steps of one property (a size, a density) → StepSlider (below)",
+        "A level of how much gets through, from none to all (Off · Only urgent · All) → LevelSlider",
         "A few unordered options → RadioGroup / ContentSwitcher",
         "The range is huge (0–1,000,000) → NumberInput(s)"
       ],
@@ -1587,7 +1618,7 @@
       ],
       "avoid_when": [
         "The change applies on form submit → Checkbox",
-        "More than two states → RadioGroup / ContentSwitcher",
+        "More than two states → RadioGroup / ContentSwitcher; levels from off to all → LevelSlider",
         "Selecting items in a list → Checkbox"
       ],
       "related": [

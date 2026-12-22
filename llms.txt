@@ -97,7 +97,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - avoid: Multi-attribute records to sort/compare → DataTable; Plain bullet points → List; Hierarchies → TreeView
 - [Content switcher](docs/components/content-switcher.md): A segmented control. Switch between alternate presentations of the same content. One segment is always selected.
   - use: Changing how the same data is shown (List | Grid, Chart | Table); Changing the granularity of one dataset (Day | Week | Month); A mode with 2–5 mutually exclusive, equally weighted options that applies instantly
-  - avoid: The panels contain different content → Tabs; Picking a size or scale of the same content (48 · 64 · 80) → StepSlider; It's a form value submitted later → RadioGroup; More than 5 options → Dropdown; Binary on/off → Toggle
+  - avoid: The panels contain different content → Tabs; Picking a size or scale of the same content (48 · 64 · 80) → StepSlider; A level of how much gets through (Off · Only urgent · All) → LevelSlider; It's a form value submitted later → RadioGroup; More than 5 options → Dropdown; Binary on/off → Toggle
 - [Counter](docs/components/counter.md): How many are waiting, like things left to do or unread messages, as a number in a pill at the end of a row or a tab. Three sizes.
   - use: Things left to do in a checklist, like finishing setup; Unread or new items behind a row or a tab
   - avoid: A word, a status or a category → Tag; Something new, with no number worth reading → the header action's badge; A total in a heading or on a button → nothing
@@ -131,6 +131,9 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [KPI](docs/components/kpi.md): A key number with its label and trend. Group related KPIs in one surface; put a page's headline numbers on the right of its header.
   - use: Dashboards and overview pages, the handful of numbers that summarise a thing; A page header's summary (PageHeader kpis)
   - avoid: Many numbers to compare row by row → DataTable; A state rather than a number → StatusIndicator; Progress toward a limit → ProgressBar
+- [Level slider](docs/components/level-slider.md): Choose how much of something gets through, on a few ordered levels from the least to the most. The bar fills to the level, and its name rides inside the bar or beside it.
+  - use: A level of how much reaches people, ordered from none to all (notifications Off · Only urgent · All); An amount that grows step by step from none (sharing Only me · Team · Everyone); A setting that takes effect at once, in a settings row or a panel
+  - avoid: The same content at another scale (Small · Medium · Large, a density) → StepSlider; The options don't start from none, or have no order (reply length Short · Balanced · Detailed, a region) → RadioGroup; Another view of the same content (List · Grid) → ContentSwitcher; A continuous number (volume, a threshold) → Slider; Two levels, on or off → Toggle; More than 5 levels → Slider with named marks, or a Dropdown
 - [Link](docs/components/link.md): Navigation to another page, section or resource. If it changes data, it's a Button.
   - use: Navigating to another page or anchor; Referencing a resource inside running text; Opening external documentation (external)
   - avoid: Performing an action (save, delete, open modal) → Button (ghost if it must look light); A whole card is the destination → ClickableTile; Going up a hierarchy → Breadcrumb
@@ -178,7 +181,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - avoid: System progress → ProgressBar; Non-sequential sections → Tabs; 2 steps → a single page with a clear continue; 7+ steps → split the flow or group steps
 - [Radio button](docs/components/radio-button.md): Exactly one choice from 2–6 visible options. Showing all options makes decisions faster.
   - use: One choice from 2–6 options the user should compare; Options need helper text explaining consequences (price, speed)
-  - avoid: More than 6 options → Dropdown / Select; Rich visual options → SelectableTile (single); Switching a view instantly → ContentSwitcher; On/off → Toggle / Checkbox
+  - avoid: More than 6 options → Dropdown / Select; Rich visual options → SelectableTile (single); Switching a view instantly → ContentSwitcher; Levels from none to all (Off · Only urgent · All) → LevelSlider; On/off → Toggle / Checkbox
 - [Scramble text](docs/components/scramble-text.md): Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each blurring out as the next blurs in, then the real text lands in random order.
   - use: A title, name, value or sentence is loading and its style is known; Numbers or IDs are on their way (charset digits or mixed); Refreshing text in place (loading with the old text present)
   - avoid: Avatars, images, cards and other shapes → Skeleton; A region whose layout is unknown → Loading (Thinking); Known progress → ProgressBar
@@ -193,7 +196,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - avoid: Marking text that isn't selected (search matches, mentions) → a Tag or a styled span
 - [Slider](docs/components/slider.md): Choose a value or range where relative position matters more than precision. The value is always visible.
   - use: Adjusting a continuous value with immediate feedback (volume, opacity, zoom); Filtering by a numeric range (price, weight) with two thumbs
-  - avoid: Exact values matter → NumberInput; A few ordered steps of one property (a size, a density) → StepSlider (below); A few unordered options → RadioGroup / ContentSwitcher; The range is huge (0–1,000,000) → NumberInput(s)
+  - avoid: Exact values matter → NumberInput; A few ordered steps of one property (a size, a density) → StepSlider (below); A level of how much gets through, from none to all (Off · Only urgent · All) → LevelSlider; A few unordered options → RadioGroup / ContentSwitcher; The range is huge (0–1,000,000) → NumberInput(s)
 - [Structured list](docs/components/structured-list.md): A small, read-mostly set of rows and columns, details, specs and comparisons. Selectable when choosing one row.
   - use: Key/value details of one object (condensed + flush); Comparing a few options across attributes (plans, models); Choosing one of a few rows with multiple attributes (selectable)
   - avoid: Many rows, sorting, pagination, bulk actions → DataTable; Items with individual actions → ContainedList
@@ -220,7 +223,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - avoid: Steps a user completes → ProgressIndicator; Records to sort and compare → DataTable; A single latest state → StatusIndicator
 - [Toggle](docs/components/toggle.md): A switch for binary settings that take effect immediately. The rule: no Save button after a toggle.
   - use: Turning a feature or preference on/off with immediate effect (settings pages, panels)
-  - avoid: The change applies on form submit → Checkbox; More than two states → RadioGroup / ContentSwitcher; Selecting items in a list → Checkbox
+  - avoid: The change applies on form submit → Checkbox; More than two states → RadioGroup / ContentSwitcher; levels from off to all → LevelSlider; Selecting items in a list → Checkbox
 - [Tooltip](docs/components/tooltip.md): A short plain-text name or hint on hover/focus. Includes DefinitionTooltip for glossary terms.
   - use: Naming icon-only buttons (automatic with IconButton); Revealing the full text of truncated content; Defining a domain term inline (DefinitionTooltip); Explaining why a control is disabled
   - avoid: Interactive content, links, or anything the user must read → Toggletip / Popover; Critical information → put it on the page; Repeating the visible label → no tooltip

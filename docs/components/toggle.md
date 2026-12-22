@@ -7,7 +7,7 @@ use_when:
   - Turning a feature or preference on/off with immediate effect (settings pages, panels)
 avoid_when:
   - The change applies on form submit → Checkbox
-  - More than two states → RadioGroup / ContentSwitcher
+  - More than two states → RadioGroup / ContentSwitcher; levels from off to all → LevelSlider
   - Selecting items in a list → Checkbox
 related: [checkbox, content-switcher, forms]
 ---

@@ -132,10 +132,10 @@ export function Slider({ label, hideLabel, helperText, formatValue = String, sho
 }
 
 /**
- * StepSlider, choose one of a few ORDERED steps of the same thing: a size, a density, a level. Not free-form: the
+ * StepSlider, choose one of a few ORDERED steps of the same thing: a size, a density, a zoom. Not free-form: the
  * knob only lands on the steps, and the current step's name rides in the knob. Name steps by what people choose
  * ("Small", "Large"), not by the number behind them. Same content at a different scale → StepSlider; different
- * content → Tabs or ContentSwitcher.
+ * content → Tabs or ContentSwitcher. How much gets through, from none to all (Off · Only urgent · All) → LevelSlider.
  *
  *   <StepSlider label="Size" steps={[{ value: "md", label: "Small" }, { value: "lg", label: "Medium" }]} value={size} onValueChange={setSize} />
  */

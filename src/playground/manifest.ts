@@ -61,6 +61,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "inline-loading", title: "Inline loading" },
     { slug: "kpi", title: "KPI" },
     { slug: "mini-chart", title: "Mini chart" },
+    { slug: "level-slider", title: "Level slider" },
     { slug: "link", title: "Link" },
     { slug: "list", title: "List" },
     { slug: "list-item", title: "List item" },

@@ -10,6 +10,7 @@ avoid_when:
   - More than 6 options → Dropdown / Select
   - Rich visual options → SelectableTile (single)
   - Switching a view instantly → ContentSwitcher
+  - Levels from none to all (Off · Only urgent · All) → LevelSlider
   - On/off → Toggle / Checkbox
 related: [checkbox, dropdown, tile, content-switcher]
 ---
